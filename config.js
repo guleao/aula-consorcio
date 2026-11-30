@@ -1,24 +1,16 @@
 // Configuração do site — é o único arquivo que precisa ser editado.
 window.CONFIG = {
-  // Endereço do Google Apps Script que grava as inscrições numa planilha.
-  // Como gerar: veja PLANILHA.md. Enquanto estiver vazio, o formulário só
-  // mostra a confirmação (modo de demonstração) e não salva nada.
-  urlPlanilha: "",
+  // Link do grupo do WhatsApp da aula. Todos os botões da página levam direto
+  // pra ele (não tem mais formulário de nome/telefone).
+  linkGrupo: "https://chat.whatsapp.com/DiQmH22ANQv2baCRX3XhgK",
 
-  // WhatsApp para onde a pessoa vai depois de se inscrever.
-  // Número com DDI e DDD, só dígitos (ex.: "5511999998888").
-  // {nome} na mensagem vira o nome que a pessoa digitou.
-  whatsapp: "",
-  mensagemWhatsapp: "Olá! Me chamo {nome} e quero participar da aula de cartas de crédito.",
-
-  // Opcional (usado só se "whatsapp" estiver vazio): outro link para levar a
-  // pessoa depois da inscrição, ex.: grupo de WhatsApp. Vazio = só mostra a
-  // confirmação na página.
-  redirecionarPara: "https://chat.whatsapp.com/DiQmH22ANQv2baCRX3XhgK",
+  // Aviso fixo no topo da página (fica parado, sempre visível ao rolar).
+  // Cada item aparece separado por um losango.
+  avisoTopo: ["Quarta-feira", "Aula ao vivo", "20h"],
 
   // Pixel da Meta (Facebook/Instagram Ads): só o número do ID, ex.: "123456789012345".
-  // Registra a visita (PageView) e cada inscrição enviada (Lead). Vazio = sem pixel.
-  pixelMeta: "1176753648107998",
+  // Registra a visita (PageView) e o clique pra entrar no grupo (Lead). Vazio = sem pixel.
+  pixelMeta: "813341933418553",
 
   // Opcional: data e hora da aula, para mostrar a contagem regressiva.
   // Formato: "2026-12-02T20:00:00-03:00" (ano-mês-diaThora:min:seg-03:00).

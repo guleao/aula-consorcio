@@ -17,16 +17,9 @@
 </head>
 <body>
 
-  <!-- LETREIRO + PROGRESSO -->
+  <!-- QUANDO É A AULA (fixo, parado no topo) + PROGRESSO -->
   <div class="topo-fixo">
-    <div class="letreiro" aria-label="Quarta-feira · Ao vivo no Google Meet">
-      <div class="letreiro-trilha" aria-hidden="true">
-        <span>Quarta-feira</span><i></i><span>Ao vivo no Google Meet</span><i></i><span>Menos de 1 hora</span><i></i><span>Inscrição gratuita</span><i></i><span>Vagas limitadas</span><i></i>
-        <span>Quarta-feira</span><i></i><span>Ao vivo no Google Meet</span><i></i><span>Menos de 1 hora</span><i></i><span>Inscrição gratuita</span><i></i><span>Vagas limitadas</span><i></i>
-        <span>Quarta-feira</span><i></i><span>Ao vivo no Google Meet</span><i></i><span>Menos de 1 hora</span><i></i><span>Inscrição gratuita</span><i></i><span>Vagas limitadas</span><i></i>
-        <span>Quarta-feira</span><i></i><span>Ao vivo no Google Meet</span><i></i><span>Menos de 1 hora</span><i></i><span>Inscrição gratuita</span><i></i><span>Vagas limitadas</span><i></i>
-      </div>
-    </div>
+    <p class="aviso-topo"><span>Quarta-feira</span><i></i><span>Aula ao vivo</span><i></i><span>20h</span></p>
     <div class="progresso"><span></span></div>
   </div>
 
@@ -70,37 +63,16 @@
       </div>
 
       <div class="cartao-form entrar" style="--d:4" id="inscricao">
-        <div class="cartao-topo">
-          <h2>Preencha abaixo para se inscrever</h2>
-          <p class="cartao-sub">Você recebe o link da aula no seu WhatsApp.</p>
-        </div>
-        <form class="form-inscricao" novalidate>
-          <label class="campo">
-            <input type="text" name="nome" autocomplete="name" placeholder=" " required>
-            <span>Nome</span>
-            <svg class="campo-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
-          </label>
-          <label class="campo">
-            <input type="tel" name="telefone" autocomplete="tel" inputmode="numeric" placeholder=" " required>
-            <span>Telefone (WhatsApp)</span>
-            <svg class="campo-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
-          </label>
-          <div class="form-barra" aria-hidden="true"><span></span></div>
-          <button type="submit" class="botao botao-seta botao-verde">
-            <span>Quero participar da aula</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </button>
-          <p class="form-msg" role="status" aria-live="polite"></p>
-          <p class="form-priv">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-            Seus dados estão seguros. Não enviamos spam.
-          </p>
-        </form>
-        <div class="form-ok" hidden>
-          <svg class="ok-desenho" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-16"/></svg>
-          <h3>Inscrição confirmada!</h3>
-          <p>Em breve você recebe o link do Google Meet. Nos vemos na quarta-feira, ao vivo.</p>
-        </div>
+        <h2>Garanta sua vaga na aula</h2>
+        <p class="cartao-sub">O link da aula ao vivo é enviado no grupo do WhatsApp. É só entrar.</p>
+        <a href="#inscricao" class="botao botao-seta botao-verde">
+          <span>Entrar no grupo da aula</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="cartao-nota">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Gratuito, sem cadastro.
+        </p>
       </div>
     </div>
 
@@ -117,6 +89,19 @@
       <span>Sem juros</span><i></i><span>Sem financiamento</span><i></i><span>Sem precisar de entrada</span><i></i><span>Patrimônio de verdade</span><i></i>
     </div>
   </div>
+
+  <!-- FOTOS 1/3: CHEQUES -->
+  <section class="provas" id="contemplados">
+    <div class="container">
+      <p class="sobretitulo revelar">Gente de verdade</p>
+      <h2 class="titulo-secao revelar">Clientes <em>contemplados</em></h2>
+      <div class="fotos">
+        <figure class="revelar" style="--a:.994"><img src="fotos/cheque-48-mil.jpg" width="900" height="905" loading="lazy" decoding="async" alt="Cliente recebendo cheque simbólico de R$ 48 mil com a família"><figcaption>Crédito de R$ 48 mil</figcaption></figure>
+        <figure class="revelar" style="--a:.663"><img src="fotos/cheque-80-mil-4-meses.jpg" width="900" height="1358" loading="lazy" decoding="async" alt="Cliente segurando cheque simbólico de R$ 80 mil"><figcaption>R$ 80 mil em apenas 4 meses</figcaption></figure>
+        <figure class="revelar" style="--a:.648"><img src="fotos/credito-78-mil.jpg" width="900" height="1389" loading="lazy" decoding="async" alt="Cliente segurando cheque simbólico com crédito de R$ 78.700"><figcaption>Carta de R$ 78.700</figcaption></figure>
+      </div>
+    </div>
+  </section>
 
   <!-- DOBRA 2: PARA QUEM É -->
   <section class="para-quem" id="para-quem">
@@ -198,6 +183,19 @@
     </div>
   </section>
 
+  <!-- FOTOS 2/3: CARROS -->
+  <section class="provas" id="na-pratica">
+    <div class="container">
+      <p class="sobretitulo revelar">Na prática</p>
+      <h2 class="titulo-secao revelar">Do planejamento <em>à chave na mão</em></h2>
+      <div class="fotos">
+        <figure class="revelar" style="--a:.8"><img src="fotos/carro-novo-onix.jpg" width="900" height="1126" loading="lazy" decoding="async" alt="Cliente ao lado do carro novo com laço vermelho"><figcaption>Trocou de carro com o consórcio</figcaption></figure>
+        <figure class="revelar" style="--a:.823"><img src="fotos/carro-novo-foz.jpg" width="900" height="1094" loading="lazy" decoding="async" alt="Cliente contemplado ao lado do carro zero na concessionária"><figcaption>Carro zero pelo consórcio</figcaption></figure>
+        <figure class="revelar" style="--a:.834"><img src="fotos/contemplada-7-mes.jpg" width="900" height="1079" loading="lazy" decoding="async" alt="Carro prata com laço vermelho de cliente contemplada"><figcaption>Contemplada no 7º mês</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
   <!-- SIMULADOR -->
   <section class="simulador" id="simulador">
     <div class="container">
@@ -256,7 +254,7 @@
         </details>
         <details class="revelar">
           <summary>Como eu assisto à aula?<i></i></summary>
-          <p>A aula é ao vivo pelo Google Meet, na quarta-feira. Depois da inscrição você recebe o link no WhatsApp. Funciona no celular ou no computador.</p>
+          <p>A aula é ao vivo pelo Google Meet, na quarta-feira. Você entra no grupo do WhatsApp por qualquer botão desta página e recebe o link da aula por lá. Funciona no celular ou no computador.</p>
         </details>
         <details class="revelar">
           <summary>Quanto tempo dura?<i></i></summary>
@@ -270,6 +268,18 @@
           <summary>E se eu não tiver dinheiro para a entrada?<i></i></summary>
           <p>A carta de crédito não exige entrada como o financiamento. Na aula mostramos como começar com parcelas que cabem no seu orçamento.</p>
         </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOTOS 3/3: SONHOS REALIZADOS -->
+  <section class="provas" id="sonhos">
+    <div class="container">
+      <p class="sobretitulo revelar">Mais um sonho realizado</p>
+      <h2 class="titulo-secao revelar">O próximo <em>pode ser você</em></h2>
+      <div class="fotos">
+        <figure class="revelar" style="--a:1.271"><img src="fotos/primeiro-carro-eletrico.jpg" width="900" height="708" loading="lazy" decoding="async" alt="Cliente contemplada com o primeiro carro elétrico"><figcaption>Primeiro carro elétrico</figcaption></figure>
+        <figure class="revelar" style="--a:1.282"><img src="fotos/henrique-contemplado.jpg" width="900" height="702" loading="lazy" decoding="async" alt="Henrique contemplado no consórcio de veículos, ao lado do carro novo"><figcaption>Carro novo para a família</figcaption></figure>
       </div>
     </div>
   </section>

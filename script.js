@@ -1,4 +1,4 @@
-// Interações da página: animações, contagem, simulador e formulário de inscrição.
+// Interações da página: animações, contagem, simulador e botões que levam ao grupo da aula.
 (function () {
   const cfg = window.CONFIG || {};
   const $ = (s, el = document) => el.querySelector(s);
@@ -111,18 +111,30 @@
   addEventListener("resize", aoRolar);
   aoRolar();
 
-  // ao clicar num botão que leva ao formulário: destaca o cartão e foca o nome
-  $$('a[href="#inscricao"]').forEach((a) => {
-    a.addEventListener("click", () => {
-      setTimeout(() => {
-        cartao.classList.remove("destaque");
-        void cartao.offsetWidth;
-        cartao.classList.add("destaque");
-        const nome = $('input[name="nome"]');
-        if (nome && !$(".form-inscricao").hidden) nome.focus({ preventScroll: true });
-      }, 650);
+  // ---------- inscrição: todo botão leva direto pro grupo do WhatsApp ----------
+  const grupo = String(cfg.linkGrupo || "").trim();
+  if (grupo) {
+    let contou = false;
+    $$('a[href="#inscricao"]').forEach((a) => {
+      a.href = grupo;
+      a.target = "_blank";
+      a.rel = "noopener";
+      // conta como inscrição (Lead) no pixel, uma vez por visita
+      a.addEventListener("click", () => { if (!contou) { contou = true; rastrear("Lead"); } });
     });
-  });
+  }
+
+  // aviso fixo do topo (dia · aula ao vivo · hora), vindo do config.js
+  if (Array.isArray(cfg.avisoTopo) && cfg.avisoTopo.length) {
+    const aviso = $(".aviso-topo");
+    aviso.textContent = "";
+    cfg.avisoTopo.forEach((t, i) => {
+      if (i) aviso.appendChild(document.createElement("i"));
+      const s = document.createElement("span");
+      s.textContent = t;
+      aviso.appendChild(s);
+    });
+  }
 
   // efeito de toque nos botões
   $$(".botao").forEach((b) => {
@@ -222,99 +234,4 @@
     calcular();
   })();
 
-  // ---------- formulário ----------
-  const form = $(".form-inscricao");
-  const ok = $(".form-ok");
-  const msg = $(".form-msg", form);
-  const botao = $("button", form);
-  const textoBotao = botao.innerHTML;
-  const tel = form.elements.telefone;
-  const barraForm = $(".form-barra span");
-
-  tel.addEventListener("input", () => {
-    const d = tel.value.replace(/\D/g, "").slice(0, 11);
-    let v = d;
-    if (d.length > 2) v = "(" + d.slice(0, 2) + ") " + d.slice(2);
-    if (d.length > 7) v = "(" + d.slice(0, 2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4);
-    tel.value = v;
-  });
-
-  const regras = {
-    nome: (v) => v.trim().length >= 3,
-    telefone: (v) => { const d = v.replace(/\D/g, ""); return d.length === 10 || d.length === 11; }
-  };
-  function conferir(campo, marcarErro) {
-    const ok = regras[campo.name](campo.value);
-    const caixa = campo.closest(".campo");
-    caixa.classList.toggle("certo", ok);
-    if (marcarErro) caixa.classList.toggle("erro", !ok);
-    else if (ok) caixa.classList.remove("erro");
-    return ok;
-  }
-  function atualizarBarra() {
-    const n = Object.keys(regras).filter((k) => regras[k](form.elements[k].value)).length;
-    barraForm.style.width = (n / Object.keys(regras).length * 100) + "%";
-  }
-  Object.keys(regras).forEach((k) => {
-    const c = form.elements[k];
-    c.addEventListener("input", () => { conferir(c, false); atualizarBarra(); });
-    c.addEventListener("blur", () => { if (c.value) conferir(c, true); });
-  });
-
-  // guarda as UTMs da URL para saber de onde veio cada inscrito
-  const params = new URLSearchParams(location.search);
-  const utm = {};
-  ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach((k) => {
-    if (params.get(k)) utm[k] = params.get(k);
-  });
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    msg.textContent = "";
-    const ruins = Object.keys(regras).map((k) => form.elements[k]).filter((c) => {
-      c.closest(".campo").classList.remove("erro");
-      void c.offsetWidth;
-      return !conferir(c, true);
-    });
-    if (ruins.length) {
-      ruins[0].focus();
-      msg.textContent = "Confira os campos destacados.";
-      return;
-    }
-    const dados = new URLSearchParams({
-      nome: form.elements.nome.value.trim(),
-      telefone: tel.value.trim(),
-      pagina: location.href.split("?")[0],
-      ...utm
-    });
-
-    botao.disabled = true;
-    botao.innerHTML = '<span class="girando"></span><span>Enviando…</span>';
-    try {
-      if (cfg.urlPlanilha) {
-        // no-cors: o Apps Script recebe e grava; a resposta não é lida
-        await fetch(cfg.urlPlanilha, { method: "POST", mode: "no-cors", body: dados });
-      } else {
-        await new Promise((r) => setTimeout(r, 700));
-      }
-      // conta a inscrição no pixel e dá um instante pro envio sair antes de trocar de página
-      if (pixelId) { rastrear("Lead"); await new Promise((r) => setTimeout(r, 400)); }
-      // por enquanto a inscrição continua no WhatsApp
-      const zap = String(cfg.whatsapp || "").replace(/\D/g, "");
-      if (zap) {
-        const texto = (cfg.mensagemWhatsapp || "").replace("{nome}", form.elements.nome.value.trim());
-        location.href = "https://wa.me/" + zap + (texto ? "?text=" + encodeURIComponent(texto) : "");
-        return;
-      }
-      if (cfg.redirecionarPara) { location.href = cfg.redirecionarPara; return; }
-      form.hidden = true;
-      $(".cartao-topo").hidden = true;
-      ok.hidden = false;
-      ctaFixo.remove();
-    } catch (err) {
-      msg.textContent = "Não foi possível enviar agora. Verifique sua internet e tente de novo.";
-      botao.disabled = false;
-      botao.innerHTML = textoBotao;
-    }
-  });
 })();
