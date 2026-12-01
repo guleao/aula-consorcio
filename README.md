@@ -3,16 +3,20 @@
 Landing page da aula ao vivo "Como construir patrimônio através de cartas de crédito, sem juros e sem financiamento".
 Site estático (HTML + CSS + JS puros), sem build. Publicado pelo GitHub Pages.
 
-## Estrutura
-- `index.html` — a página: aviso fixo do topo (dia · aula ao vivo · hora) + barra de progresso, dobra 1 (promessa + botão do grupo), faixa, fotos 1 (clientes contemplados), para quem é, como funciona, fotos 2 (na prática), simulador, perguntas, fotos 3 (sonhos realizados), fechamento, botão fixo no celular.
+## Estrutura (3 dobras)
+- `index.html` — aviso fixo no topo (dia · aula ao vivo · hora, + contagem se houver data) e três dobras:
+  1. promessa + botão do grupo + texto curto;
+  2. "Essa aula é para você que" (lista 01–07), faixa, fotos de clientes contemplados;
+  3. "Serve para diferentes objetivos" + botão final. No celular há também um botão fixo embaixo.
 - `fotos/` — fotos de clientes contemplados (JPG até 900 px). Trocar uma foto: mesmo nome de arquivo, ou ajuste o `src`, o `width`/`height` e o `--a` (largura ÷ altura) no `index.html`.
-- `style.css` — cores (preto, branco, vermelho `#e50914`), fontes, animações e layout responsivo (no celular as fotos viram carrossel).
-- `script.js` — título palavra por palavra, revelar ao rolar, contagem regressiva, simulador, botões que levam ao grupo (Lead no pixel).
-- `config.js` — **único arquivo a editar**: link do grupo do WhatsApp (`linkGrupo`), aviso do topo (`avisoTopo`), pixel da Meta (`pixelMeta`: PageView + Lead no clique pro grupo), data da aula (contagem) e números do simulador.
-- `apps-script.gs` + `PLANILHA.md` — da época do formulário (nome + telefone numa planilha). Sem uso desde que a inscrição passou a ser direto no grupo.
+- `style.css` — cores no topo do arquivo (`:root`: azul-marinho `--fundo` e dourado `--ouro`), fontes, animações e layout responsivo (no celular as fotos viram carrossel).
+- `script.js` — pixel, aviso do topo e contagem, revelar ao rolar, botões que levam ao grupo (Lead no pixel), botão fixo no celular.
+- `config.js` — **único arquivo a editar**: link do grupo do WhatsApp (`linkGrupo`), aviso do topo (`avisoTopo`), pixel da Meta (`pixelMeta`: PageView + Lead no clique pro grupo) e data da aula (`dataAula`, liga a contagem no topo).
+- `apps-script.gs` + `PLANILHA.md` — da época do formulário. Sem uso desde que a inscrição passou a ser direto no grupo.
 
 ## Editar textos
-Textos em `index.html`. Dia e hora do topo: `avisoTopo` no `config.js`. Outras menções ao dia: procure "Quarta-feira" no `index.html`.
+Textos em `index.html`. Dia e hora: `avisoTopo` no `config.js` (vale para o topo e para a nota do botão final).
+Trocar as cores: só as variáveis do `:root` no começo do `style.css`.
 
 ## Ver no computador
 Abra `index.html` no navegador (duplo clique).

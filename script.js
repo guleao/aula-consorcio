@@ -1,10 +1,9 @@
-// Interações da página: animações, contagem, simulador e botões que levam ao grupo da aula.
+// Interações da página: pixel, aviso do topo (+ contagem), revelar ao rolar e botões que levam ao grupo da aula.
 (function () {
   const cfg = window.CONFIG || {};
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const brl = (v) => "R$ " + Math.round(v).toLocaleString("pt-BR");
 
   // Pixel da Meta: código oficial, ligado só se houver ID no config.js
   const pixelId = String(cfg.pixelMeta || "").replace(/\D/g, "");
@@ -22,45 +21,46 @@
   // sempre abrir no topo: o celular restaurava a posição antiga ou pulava para um #link
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  const irTopo = () => {
-    const html = document.documentElement;
-    html.style.scrollBehavior = "auto";
-    scrollTo(0, 0);
-    html.style.scrollBehavior = "";
-  };
-  irTopo();
-  addEventListener("load", irTopo);
-  addEventListener("pageshow", (e) => { if (e.persisted) irTopo(); });
+  scrollTo(0, 0);
 
   $("#ano").textContent = new Date().getFullYear();
 
-  // ---------- título palavra por palavra ----------
+  // ---------- quando é a aula (config.js → avisoTopo) ----------
+  if (Array.isArray(cfg.avisoTopo) && cfg.avisoTopo.length) {
+    const texto = cfg.avisoTopo.join(" · ");
+    $$("[data-quando]").forEach((el) => { el.textContent = texto; });
+  }
+
+  // contagem regressiva no topo (só se houver dataAula; some quando a hora passa)
   (function () {
-    const h1 = $(".titulo-animado");
-    let i = 0;
-    const quebrar = (no) => {
-      [...no.childNodes].forEach((filho) => {
-        if (filho.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          filho.textContent.split(/(\s+)/).forEach((parte) => {
-            if (!parte) return;
-            if (/^\s+$/.test(parte)) { frag.appendChild(document.createTextNode(" ")); return; }
-            const p = document.createElement("span");
-            p.className = "palavra";
-            const dentro = document.createElement("span");
-            dentro.style.setProperty("--i", i++);
-            dentro.textContent = parte;
-            p.appendChild(dentro);
-            frag.appendChild(p);
-          });
-          no.replaceChild(frag, filho);
-        } else if (filho.nodeType === 1) {
-          quebrar(filho);
-        }
-      });
-    };
-    quebrar(h1);
+    const alvo = cfg.dataAula ? new Date(cfg.dataAula).getTime() : NaN;
+    if (!alvo || isNaN(alvo)) return;
+    const caixa = $(".contagem"), num = $("b", caixa);
+    const dois = (n) => String(n).padStart(2, "0");
+    function tique() {
+      const falta = alvo - Date.now();
+      if (falta <= 0) { caixa.hidden = true; return false; }
+      const d = Math.floor(falta / 864e5), h = Math.floor(falta / 36e5) % 24;
+      const m = Math.floor(falta / 6e4) % 60, s = Math.floor(falta / 1e3) % 60;
+      num.textContent = (d ? d + "d " : "") + dois(h) + "h " + dois(m) + "m " + dois(s) + "s";
+      caixa.hidden = false;
+      return true;
+    }
+    if (tique()) { const id = setInterval(() => { if (!tique()) clearInterval(id); }, 1000); }
   })();
+
+  // ---------- todo botão leva direto pro grupo do WhatsApp ----------
+  const grupo = String(cfg.linkGrupo || "").trim();
+  if (grupo) {
+    let contou = false;
+    $$('a[href="#grupo"]').forEach((a) => {
+      a.href = grupo;
+      a.target = "_blank";
+      a.rel = "noopener";
+      // conta como inscrição (Lead) no pixel, uma vez por visita
+      a.addEventListener("click", () => { if (!contou) { contou = true; rastrear("Lead"); } });
+    });
+  }
 
   // ---------- revelar ao rolar (em cascata dentro do mesmo grupo) ----------
   const grupos = new Map();
@@ -73,165 +73,28 @@
   if ("IntersectionObserver" in window && !semMovimento) {
     const obs = new IntersectionObserver((itens) => {
       itens.forEach((it) => {
-        if (it.isIntersecting) {
-          const el = it.target;
-          el.classList.add("visivel");
-          obs.unobserve(el);
-          setTimeout(() => { el.style.transitionDelay = "0s"; }, 1600);
-        }
+        if (!it.isIntersecting) return;
+        it.target.classList.add("visivel");
+        obs.unobserve(it.target);
       });
-    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
     $$(".revelar").forEach((el) => obs.observe(el));
   } else {
     $$(".revelar").forEach((el) => el.classList.add("visivel"));
   }
 
-  // ---------- rolagem: barra de progresso, linha dos passos, botão fixo ----------
-  const barra = $(".progresso span");
-  const passos = $(".passos");
-  const cartao = $("#inscricao");
+  // ---------- botão fixo no celular: aparece depois que o botão do topo sai da tela ----------
+  const ctaTopo = $(".hero .botao");
+  const ctaFinal = $(".dobra-3 .botao");
   const ctaFixo = $(".cta-fixo");
   let pedido = false;
   function aoRolar() {
     pedido = false;
-    const doc = document.documentElement;
-    const total = doc.scrollHeight - innerHeight;
-    barra.style.transform = "scaleX(" + (total > 0 ? scrollY / total : 0) + ")";
-
-    const r = passos.getBoundingClientRect();
-    const avanco = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / r.height));
-    passos.style.setProperty("--avanco", avanco.toFixed(3));
-
-    const c = cartao.getBoundingClientRect();
-    const fechamento = $(".fechamento").getBoundingClientRect();
-    const mostrar = c.bottom < 0 && fechamento.top > innerHeight * 0.6;
-    ctaFixo.classList.toggle("mostrar", mostrar);
+    const passou = ctaTopo.getBoundingClientRect().bottom < 0;
+    const final = ctaFinal.getBoundingClientRect().top < innerHeight;
+    ctaFixo.classList.toggle("mostrar", passou && !final);
   }
   addEventListener("scroll", () => { if (!pedido) { pedido = true; requestAnimationFrame(aoRolar); } }, { passive: true });
   addEventListener("resize", aoRolar);
   aoRolar();
-
-  // ---------- inscrição: todo botão leva direto pro grupo do WhatsApp ----------
-  const grupo = String(cfg.linkGrupo || "").trim();
-  if (grupo) {
-    let contou = false;
-    $$('a[href="#inscricao"]').forEach((a) => {
-      a.href = grupo;
-      a.target = "_blank";
-      a.rel = "noopener";
-      // conta como inscrição (Lead) no pixel, uma vez por visita
-      a.addEventListener("click", () => { if (!contou) { contou = true; rastrear("Lead"); } });
-    });
-  }
-
-  // aviso fixo do topo (dia · aula ao vivo · hora), vindo do config.js
-  if (Array.isArray(cfg.avisoTopo) && cfg.avisoTopo.length) {
-    const aviso = $(".aviso-topo");
-    aviso.textContent = "";
-    cfg.avisoTopo.forEach((t, i) => {
-      if (i) aviso.appendChild(document.createElement("i"));
-      const s = document.createElement("span");
-      s.textContent = t;
-      aviso.appendChild(s);
-    });
-  }
-
-  // efeito de toque nos botões
-  $$(".botao").forEach((b) => {
-    b.addEventListener("pointerdown", (e) => {
-      const r = b.getBoundingClientRect();
-      const tam = Math.max(r.width, r.height);
-      const o = document.createElement("span");
-      o.className = "ripple";
-      o.style.cssText = `width:${tam}px;height:${tam}px;left:${e.clientX - r.left - tam / 2}px;top:${e.clientY - r.top - tam / 2}px`;
-      b.appendChild(o);
-      setTimeout(() => o.remove(), 650);
-    });
-  });
-
-  // ---------- contagem regressiva (só se a data estiver no config) ----------
-  (function () {
-    const alvo = cfg.dataAula ? new Date(cfg.dataAula).getTime() : NaN;
-    if (!alvo || isNaN(alvo)) return;
-    const caixa = $(".contagem");
-    caixa.hidden = false;
-    const campos = { d: $('[data-c="d"]'), h: $('[data-c="h"]'), m: $('[data-c="m"]'), s: $('[data-c="s"]') };
-    function tique() {
-      let falta = Math.max(0, alvo - Date.now());
-      if (falta === 0) { caixa.querySelector("p").textContent = "A aula está acontecendo agora"; }
-      const v = {
-        d: Math.floor(falta / 864e5),
-        h: Math.floor(falta / 36e5) % 24,
-        m: Math.floor(falta / 6e4) % 60,
-        s: Math.floor(falta / 1e3) % 60
-      };
-      Object.keys(v).forEach((k) => {
-        const t = String(v[k]).padStart(2, "0");
-        if (campos[k].textContent !== t) {
-          campos[k].textContent = t;
-          campos[k].classList.remove("mudou");
-          void campos[k].offsetWidth;
-          campos[k].classList.add("mudou");
-        }
-      });
-    }
-    tique();
-    setInterval(tique, 1000);
-  })();
-
-  // ---------- simulador ----------
-  (function () {
-    const s = Object.assign({ jurosFinanciamentoAoAno: 11.5, entradaFinanciamento: 20, taxaAdministracao: 18, prazoMaximoCarta: 240 }, cfg.simulador || {});
-    $("#txtJuros").textContent = String(s.jurosFinanciamentoAoAno).replace(".", ",");
-    $("#txtTaxa").textContent = String(s.taxaAdministracao).replace(".", ",");
-    const valor = $("#simValor"), prazo = $("#simPrazo");
-    const mostrados = {};
-
-    function animarNumero(el, para) {
-      const de = mostrados[el.id] || 0;
-      mostrados[el.id] = para;
-      if (semMovimento) { el.textContent = brl(para); return; }
-      const t0 = performance.now(), dur = 500;
-      const passo = (t) => {
-        const k = Math.min(1, (t - t0) / dur);
-        const e = 1 - Math.pow(1 - k, 3);
-        el.textContent = brl(de + (para - de) * e);
-        if (k < 1 && mostrados[el.id] === para) requestAnimationFrame(passo);
-      };
-      requestAnimationFrame(passo);
-    }
-    function preencher(r) {
-      const p = ((r.value - r.min) / (r.max - r.min)) * 100;
-      r.style.setProperty("--p", p + "%");
-    }
-    function calcular() {
-      const V = +valor.value, n = +prazo.value;
-      preencher(valor); preencher(prazo);
-      $("#saidaValor").textContent = brl(V);
-      $("#saidaPrazo").textContent = n + " meses";
-
-      const entrada = V * s.entradaFinanciamento / 100;
-      const financiado = V - entrada;
-      const i = Math.pow(1 + s.jurosFinanciamentoAoAno / 100, 1 / 12) - 1;
-      const parcelaFin = financiado * i / (1 - Math.pow(1 + i, -n));
-      const totalFin = entrada + parcelaFin * n;
-
-      const nCarta = Math.min(n, s.prazoMaximoCarta);
-      const totalCon = V * (1 + s.taxaAdministracao / 100);
-      const parcelaCon = totalCon / nCarta;
-
-      animarNumero($("#totFin"), totalFin);
-      animarNumero($("#totCon"), totalCon);
-      animarNumero($("#economia"), totalFin - totalCon);
-      $("#detFin").textContent = "Entrada de " + brl(entrada) + " + " + n + "x de " + brl(parcelaFin);
-      $("#detCon").textContent = "Sem entrada · " + nCarta + "x de " + brl(parcelaCon);
-      $("#vezes").textContent = "No financiamento você paga " + (totalFin / V).toFixed(1).replace(".", ",") + "x o valor do imóvel.";
-      $("#barFin").style.width = "100%";
-      $("#barCon").style.width = (totalCon / totalFin * 100).toFixed(1) + "%";
-    }
-    valor.addEventListener("input", calcular);
-    prazo.addEventListener("input", calcular);
-    calcular();
-  })();
-
 })();

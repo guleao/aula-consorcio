@@ -3,280 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aula ao vivo · Construa patrimônio com cartas de crédito</title>
+  <title>Aula ao vivo e gratuita · Construa patrimônio com cartas de crédito</title>
   <meta name="description" content="Aprenda em menos de uma hora a construir patrimônio através de cartas de crédito, sem pagar juros e sem financiamento. Quarta-feira, ao vivo no Google Meet.">
   <meta property="og:title" content="Aula ao vivo · Construa patrimônio com cartas de crédito">
   <meta property="og:description" content="Sem juros e sem financiamento. Quarta-feira, ao vivo no Google Meet.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#000000">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000'/%3E%3Cpath d='M8 22V13l8-5 8 5v9h-5v-6h-6v6z' fill='%23e50914'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0b1522">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b1522'/%3E%3Cpath d='M8 22V13l8-5 8 5v9h-5v-6h-6v6z' fill='%23d9ad4f'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts/fontes.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- QUANDO É A AULA (fixo, parado no topo) + PROGRESSO -->
+  <!-- QUANDO É A AULA: fixo e parado no topo (texto em config.js → avisoTopo) -->
   <div class="topo-fixo">
-    <p class="aviso-topo"><span>Quarta-feira</span><i></i><span>Aula ao vivo</span><i></i><span>20h</span></p>
-    <div class="progresso"><span></span></div>
+    <p class="aviso-topo"><span data-quando>Quarta-feira · Aula ao vivo · 20h</span><span class="contagem" hidden> · começa em <b></b></span></p>
   </div>
 
-  <!-- DOBRA 1: PROMESSA + FORMULÁRIO -->
-  <header class="hero" id="topo">
-    <div class="hero-fundo" aria-hidden="true">
-      <svg class="casa-desenho" viewBox="0 0 600 600">
-        <path class="traco" d="M80 300 300 110l220 190"/>
-        <path class="traco" d="M130 260v260h340V260"/>
-        <path class="traco" d="M250 520V390h100v130"/>
-        <path class="traco" d="M170 320h60v60h-60zM370 320h60v60h-60z"/>
-        <path class="traco" d="M400 170v-50h40v85"/>
-        <path class="traco fino" d="M40 520h520"/>
-      </svg>
-    </div>
-    <div class="container hero-grade">
-      <div class="hero-texto">
-        <p class="selo entrar" style="--d:0"><span class="ponto-vivo"></span> Aula ao vivo</p>
-        <h1 class="titulo-animado">
-          Aprenda em <em>menos de 1 hora</em> a construir patrimônio através de
-          <em>cartas de crédito</em>
-        </h1>
-        <p class="hero-sem entrar" style="--d:6">
-          <span>Sem pagar juros.</span>
-          <span>Sem fazer financiamento.</span>
-        </p>
-        <p class="hero-sub entrar" style="--d:7">
-          Faça parte da nova geração de brasileiros que buscam um planejamento
-          <strong>seguro e confiável</strong> para a construção de patrimônio.
-        </p>
+  <!-- DOBRA 1: PROMESSA + BOTÃO -->
+  <header class="hero">
+    <div class="estreito">
+      <p class="selo entrar" style="--d:0">Aula ao vivo e gratuita no Google Meet</p>
+      <h1 class="entrar" style="--d:1">
+        Aprenda em <em>menos de 1 hora</em> a construir patrimônio através de <em>cartas de crédito</em>
+      </h1>
+      <p class="hero-sem entrar" style="--d:2">Sem pagar juros e sem fazer financiamento.</p>
 
-        <div class="contagem entrar" style="--d:9" hidden>
-          <p>A aula começa em</p>
-          <div class="contagem-caixas">
-            <div><b data-c="d">00</b><span>dias</span></div>
-            <div><b data-c="h">00</b><span>horas</span></div>
-            <div><b data-c="m">00</b><span>min</span></div>
-            <div><b data-c="s">00</b><span>seg</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="cartao-form entrar" style="--d:4" id="inscricao">
-        <h2>Garanta sua vaga na aula</h2>
-        <p class="cartao-sub">O link da aula ao vivo é enviado no grupo do WhatsApp. É só entrar.</p>
-        <a href="#inscricao" class="botao botao-seta botao-verde">
+      <div class="cta entrar" style="--d:3">
+        <a href="#grupo" class="botao">
           <span>Entrar no grupo da aula</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <p class="cartao-nota">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-          Gratuito, sem cadastro.
-        </p>
+        <p class="cta-nota">Grupo gratuito no WhatsApp. Quando ele abrir, toque em <b>Entrar no grupo</b>.</p>
+      </div>
+
+      <p class="hero-texto entrar" style="--d:4">
+        Faça parte da nova geração de brasileiros que buscam um planejamento <b>seguro e confiável</b>
+        para a construção de patrimônio. Na aula você entende, de forma simples, como usar a carta de crédito
+        para <b>comprar à vista</b>, <b>sair do aluguel</b> e montar uma <b>renda com imóveis</b>.
+      </p>
+    </div>
+  </header>
+
+  <!-- DOBRA 2: PARA QUEM É + PROVA -->
+  <section class="dobra-2">
+    <div class="estreito">
+      <div class="cartao-lista revelar">
+        <h2 class="rotulo">Essa aula é para você que</h2>
+        <ol class="lista">
+          <li><span>01</span><p><b>Não quer pagar juros abusivos</b> e pagar 3x o valor do imóvel</p></li>
+          <li><span>02</span><p>Quer <b>construir patrimônio</b> de forma saudável</p></li>
+          <li><span>03</span><p>Quer aprender uma forma <b>simples e segura</b> de investir</p></li>
+          <li><span>04</span><p><b>Não quer passar a vida toda pagando aluguel</b></p></li>
+          <li><span>05</span><p>Deseja ter <b>casas de aluguel como aposentadoria</b></p></li>
+          <li><span>06</span><p><b>Não tem dinheiro para a entrada</b> do financiamento</p></li>
+          <li><span>07</span><p><b>Não consegue guardar dinheiro</b></p></li>
+        </ol>
       </div>
     </div>
 
-    <a class="rolar" href="#para-quem" aria-label="Ver para quem é a aula">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-    </a>
-  </header>
-
-  <!-- FAIXA -->
-  <div class="faixa" aria-hidden="true">
-    <div class="faixa-trilha">
-      <span>Sem juros</span><i></i><span>Sem financiamento</span><i></i><span>Sem precisar de entrada</span><i></i><span>Patrimônio de verdade</span><i></i>
-      <span>Sem juros</span><i></i><span>Sem financiamento</span><i></i><span>Sem precisar de entrada</span><i></i><span>Patrimônio de verdade</span><i></i>
-      <span>Sem juros</span><i></i><span>Sem financiamento</span><i></i><span>Sem precisar de entrada</span><i></i><span>Patrimônio de verdade</span><i></i>
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa-trilha">
+        <span>Sem juros</span><i></i><span>Sem financiamento</span><i></i><span>Sem precisar de entrada</span><i></i><span>Patrimônio de verdade</span><i></i>
+        <span>Sem juros</span><i></i><span>Sem financiamento</span><i></i><span>Sem precisar de entrada</span><i></i><span>Patrimônio de verdade</span><i></i>
+        <span>Sem juros</span><i></i><span>Sem financiamento</span><i></i><span>Sem precisar de entrada</span><i></i><span>Patrimônio de verdade</span><i></i>
+      </div>
     </div>
-  </div>
 
-  <!-- FOTOS 1/3: CHEQUES -->
-  <section class="provas" id="contemplados">
     <div class="container">
-      <p class="sobretitulo revelar">Gente de verdade</p>
-      <h2 class="titulo-secao revelar">Clientes <em>contemplados</em></h2>
+      <h2 class="titulo revelar">Quem a gente acompanha <em>já foi contemplado</em></h2>
       <div class="fotos">
         <figure class="revelar" style="--a:.994"><img src="fotos/cheque-48-mil.jpg" width="900" height="905" loading="lazy" decoding="async" alt="Cliente recebendo cheque simbólico de R$ 48 mil com a família"><figcaption>Crédito de R$ 48 mil</figcaption></figure>
         <figure class="revelar" style="--a:.663"><img src="fotos/cheque-80-mil-4-meses.jpg" width="900" height="1358" loading="lazy" decoding="async" alt="Cliente segurando cheque simbólico de R$ 80 mil"><figcaption>R$ 80 mil em apenas 4 meses</figcaption></figure>
         <figure class="revelar" style="--a:.648"><img src="fotos/credito-78-mil.jpg" width="900" height="1389" loading="lazy" decoding="async" alt="Cliente segurando cheque simbólico com crédito de R$ 78.700"><figcaption>Carta de R$ 78.700</figcaption></figure>
       </div>
-    </div>
-  </section>
-
-  <!-- DOBRA 2: PARA QUEM É -->
-  <section class="para-quem" id="para-quem">
-    <div class="container">
-      <p class="sobretitulo revelar">A aula foi feita para você</p>
-      <h2 class="titulo-secao revelar">Para quem é <em>essa aula</em></h2>
-
-      <ul class="lista-quem">
-        <li class="revelar">
-          <span class="num">01</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M15 9 9 15M9 9h.01M15 15h.01"/></svg>
-          <p>Para quem <b>não quer pagar juros abusivos</b> e pagar 3x o valor do imóvel</p>
-        </li>
-        <li class="revelar">
-          <span class="num">02</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg>
-          <p>Para quem quer <b>construir patrimônio</b> de forma saudável</p>
-        </li>
-        <li class="revelar">
-          <span class="num">03</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-          <p>Para quem quer aprender uma forma <b>simples e segura</b> de investir</p>
-        </li>
-        <li class="revelar">
-          <span class="num">04</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9 21v-6h6v6"/></svg>
-          <p>Para quem <b>não quer passar a vida toda pagando aluguel</b></p>
-        </li>
-        <li class="revelar">
-          <span class="num">05</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20"/><path d="M4 21V11l5-4 5 4v10"/><path d="M14 21v-7l4-3 3 3v7"/></svg>
-          <p>Para quem deseja ter <b>casas de aluguel como aposentadoria</b></p>
-        </li>
-        <li class="revelar">
-          <span class="num">06</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
-          <p>Para quem <b>não tem dinheiro para a entrada</b> do financiamento</p>
-        </li>
-        <li class="revelar">
-          <span class="num">07</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          <p>Para quem <b>não consegue guardar dinheiro</b></p>
-        </li>
-        <li class="cta-item revelar">
-          <p>Se você se identificou com pelo menos um desses pontos, <b>essa aula é para você.</b></p>
-          <a href="#inscricao" class="botao botao-seta botao-verde">
-            <span>Garantir minha vaga</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- COMO FUNCIONA -->
-  <section class="como" id="como-funciona">
-    <div class="container">
-      <p class="sobretitulo revelar">Simples assim</p>
-      <h2 class="titulo-secao revelar">Como funciona a <em>carta de crédito</em></h2>
-
-      <ol class="passos">
-        <li class="revelar">
-          <span class="passo-num">1</span>
-          <h3>Você escolhe o valor</h3>
-          <p>Define o valor do imóvel que quer conquistar e entra em um grupo de pessoas com o mesmo objetivo.</p>
-        </li>
-        <li class="revelar">
-          <span class="passo-num">2</span>
-          <h3>Paga parcelas sem juros</h3>
-          <p>As parcelas cabem no bolso e não têm juros: em vez de alimentar o banco, você constrói o seu patrimônio.</p>
-        </li>
-        <li class="revelar">
-          <span class="passo-num">3</span>
-          <h3>É contemplado e compra</h3>
-          <p>Por sorteio ou lance, você recebe a carta de crédito e compra o imóvel à vista, com poder de negociação.</p>
-        </li>
-      </ol>
-      <p class="como-nota revelar">Na aula você aprende as estratégias para usar isso a seu favor, inclusive como montar uma renda com aluguéis.</p>
-    </div>
-  </section>
-
-  <!-- FOTOS 2/3: CARROS -->
-  <section class="provas" id="na-pratica">
-    <div class="container">
-      <p class="sobretitulo revelar">Na prática</p>
-      <h2 class="titulo-secao revelar">Do planejamento <em>à chave na mão</em></h2>
       <div class="fotos">
         <figure class="revelar" style="--a:.8"><img src="fotos/carro-novo-onix.jpg" width="900" height="1126" loading="lazy" decoding="async" alt="Cliente ao lado do carro novo com laço vermelho"><figcaption>Trocou de carro com o consórcio</figcaption></figure>
         <figure class="revelar" style="--a:.823"><img src="fotos/carro-novo-foz.jpg" width="900" height="1094" loading="lazy" decoding="async" alt="Cliente contemplado ao lado do carro zero na concessionária"><figcaption>Carro zero pelo consórcio</figcaption></figure>
         <figure class="revelar" style="--a:.834"><img src="fotos/contemplada-7-mes.jpg" width="900" height="1079" loading="lazy" decoding="async" alt="Carro prata com laço vermelho de cliente contemplada"><figcaption>Contemplada no 7º mês</figcaption></figure>
       </div>
-    </div>
-  </section>
-
-  <!-- SIMULADOR -->
-  <section class="simulador" id="simulador">
-    <div class="container">
-      <p class="sobretitulo revelar">Faça a conta</p>
-      <h2 class="titulo-secao revelar">Financiamento <em>x</em> carta de crédito</h2>
-
-      <div class="sim-grade revelar">
-        <div class="sim-controles">
-          <label class="sim-campo">
-            <span>Valor do imóvel <output id="saidaValor">R$ 300.000</output></span>
-            <input type="range" id="simValor" min="100000" max="1500000" step="10000" value="300000">
-          </label>
-          <label class="sim-campo">
-            <span>Prazo <output id="saidaPrazo">240 meses</output></span>
-            <input type="range" id="simPrazo" min="120" max="360" step="12" value="240">
-          </label>
-          <p class="sim-aviso">Simulação ilustrativa. Financiamento com entrada de 20% e juros de <span id="txtJuros">11,5</span>% ao ano (tabela Price, sem seguros e taxas). Carta de crédito com taxa de administração de <span id="txtTaxa">18</span>% no total, em até 240 meses. Valores reais variam conforme banco, administradora e correção das parcelas.</p>
-        </div>
-
-        <div class="sim-resultado">
-          <div class="sim-linha">
-            <div class="sim-rotulo"><span>Financiamento</span><b id="totFin">R$ 0</b></div>
-            <div class="sim-barra"><span id="barFin"></span></div>
-            <small id="detFin"></small>
-          </div>
-          <div class="sim-linha boa">
-            <div class="sim-rotulo"><span>Carta de crédito</span><b id="totCon">R$ 0</b></div>
-            <div class="sim-barra"><span id="barCon"></span></div>
-            <small id="detCon"></small>
-          </div>
-          <div class="sim-economia">
-            <span>Diferença estimada</span>
-            <b id="economia">R$ 0</b>
-            <small id="vezes"></small>
-          </div>
-          <a href="#inscricao" class="botao botao-seta botao-verde">
-            <span>Quero aprender na aula</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PERGUNTAS -->
-  <section class="faq" id="perguntas">
-    <div class="container faq-grade">
-      <div>
-        <p class="sobretitulo revelar">Dúvidas</p>
-        <h2 class="titulo-secao revelar">Perguntas <em>frequentes</em></h2>
-      </div>
-      <div class="faq-lista">
-        <details class="revelar">
-          <summary>Preciso entender de investimentos?<i></i></summary>
-          <p>Não. A aula foi pensada para quem está começando: tudo é explicado de forma simples, passo a passo.</p>
-        </details>
-        <details class="revelar">
-          <summary>Como eu assisto à aula?<i></i></summary>
-          <p>A aula é ao vivo pelo Google Meet, na quarta-feira. Você entra no grupo do WhatsApp por qualquer botão desta página e recebe o link da aula por lá. Funciona no celular ou no computador.</p>
-        </details>
-        <details class="revelar">
-          <summary>Quanto tempo dura?<i></i></summary>
-          <p>Menos de uma hora, direto ao ponto.</p>
-        </details>
-        <details class="revelar">
-          <summary>Carta de crédito tem juros?<i></i></summary>
-          <p>Não. No lugar dos juros existe uma taxa de administração, normalmente bem menor do que o custo de um financiamento. Na aula você entende a diferença na prática.</p>
-        </details>
-        <details class="revelar">
-          <summary>E se eu não tiver dinheiro para a entrada?<i></i></summary>
-          <p>A carta de crédito não exige entrada como o financiamento. Na aula mostramos como começar com parcelas que cabem no seu orçamento.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOTOS 3/3: SONHOS REALIZADOS -->
-  <section class="provas" id="sonhos">
-    <div class="container">
-      <p class="sobretitulo revelar">Mais um sonho realizado</p>
-      <h2 class="titulo-secao revelar">O próximo <em>pode ser você</em></h2>
       <div class="fotos">
         <figure class="revelar" style="--a:1.271"><img src="fotos/primeiro-carro-eletrico.jpg" width="900" height="708" loading="lazy" decoding="async" alt="Cliente contemplada com o primeiro carro elétrico"><figcaption>Primeiro carro elétrico</figcaption></figure>
         <figure class="revelar" style="--a:1.282"><img src="fotos/henrique-contemplado.jpg" width="900" height="702" loading="lazy" decoding="async" alt="Henrique contemplado no consórcio de veículos, ao lado do carro novo"><figcaption>Carro novo para a família</figcaption></figure>
@@ -284,27 +91,37 @@
     </div>
   </section>
 
-  <!-- FECHAMENTO -->
-  <section class="fechamento">
-    <div class="container">
-      <h2 class="revelar">Quarta-feira, <em>ao vivo</em> no Google Meet</h2>
-      <p class="revelar">Em menos de uma hora você entende como as cartas de crédito podem colocar o seu patrimônio de pé, sem juros e sem financiamento.</p>
-      <a href="#inscricao" class="botao botao-grande botao-seta botao-verde revelar">
-        <span>Quero me inscrever agora</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </a>
+  <!-- DOBRA 3: OBJETIVOS + BOTÃO FINAL -->
+  <section class="dobra-3">
+    <div class="estreito">
+      <h2 class="titulo revelar">Serve para <em>diferentes objetivos</em></h2>
+      <ul class="tags revelar">
+        <li>Casa própria</li>
+        <li>Sair do aluguel</li>
+        <li>Carro novo</li>
+        <li>Renda com aluguéis</li>
+        <li>Aposentadoria</li>
+        <li>Patrimônio sem juros</li>
+      </ul>
+      <div class="cta revelar">
+        <a href="#grupo" class="botao">
+          <span>Entrar no grupo da aula</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="cta-nota">Aula gratuita · <span data-quando>Quarta-feira · Aula ao vivo · 20h</span>. Quando o WhatsApp abrir, toque em <b>Entrar no grupo</b>.</p>
+      </div>
     </div>
   </section>
 
   <footer class="rodape">
-    <div class="container">
+    <div class="estreito">
       <p>© <span id="ano">2026</span> · Todos os direitos reservados.</p>
       <p class="rodape-aviso">Este conteúdo tem caráter educativo e não constitui recomendação de investimento.</p>
     </div>
   </footer>
 
   <!-- botão fixo no celular -->
-  <a href="#inscricao" class="cta-fixo">Quero participar da aula</a>
+  <a href="#grupo" class="cta-fixo">Entrar no grupo da aula</a>
 
   <script src="config.js"></script>
   <script src="script.js"></script>

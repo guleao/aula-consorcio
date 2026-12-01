@@ -11,8 +11,8 @@
 - `index.html`
 - `PLANILHA.md` — Como receber as inscrições numa planilha do Google (5 minutos)
 - `README.md` — Aula de consórcio — página de inscrição
-- `script.js` — Interações da página: animações, contagem, simulador e botões que levam ao grupo da aula.
-- `style.css` — Aula de consórcio — fundo preto, letras brancas e vermelhas, elementos em vermelho
+- `script.js` — Interações da página: pixel, aviso do topo (+ contagem), revelar ao rolar e botões que levam ao grupo da aula.
+- `style.css` — Aula de consórcio — 3 dobras, fundo azul-marinho, destaque dourado (cores todas aqui no :root)
 - `_antigos/` — versões antigas (fora do índice; não editar)
 - `_ferramentas/baixar_fontes.mjs` — Baixa Clash Display + Satoshi (Fontshare, licença ITF Free Font: uso comercial liberado)
 - `fonts/fontes.css` — gerado por _ferramentas/baixar_fontes.mjs
