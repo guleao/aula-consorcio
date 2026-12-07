@@ -1,11 +1,12 @@
 # Aula de consórcio — página de inscrição
 
-Landing page da aula ao vivo "Como construir patrimônio através de cartas de crédito, sem juros e sem financiamento".
+Landing page do **Projeto Viva de Aluguéis**: aula ao vivo sobre como transformar a renda mensal em patrimônio imobiliário
+(planejamento financeiro + cartas de crédito) e viver de aluguéis na aposentadoria.
 Site estático (HTML + CSS + JS puros), sem build. Publicado pelo GitHub Pages.
 
 ## Estrutura (3 dobras)
 - `index.html` — aviso fixo no topo (dia · aula ao vivo · hora, + contagem se houver data) e três dobras:
-  1. promessa + botão do grupo + texto curto;
+  1. promessa + subtítulo (Projeto Viva de Aluguéis) + botão do grupo + texto curto;
   2. "Essa aula é para você que" (lista 01–07), faixa, fotos de clientes contemplados;
   3. "Serve para diferentes objetivos" + botão final. No celular há também um botão fixo embaixo.
 - `fotos/` — fotos de clientes contemplados (JPG até 900 px). Trocar uma foto: mesmo nome de arquivo, ou ajuste o `src`, o `width`/`height` e o `--a` (largura ÷ altura) no `index.html`.

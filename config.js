@@ -10,7 +10,7 @@ window.CONFIG = {
 
   // Pixel da Meta (Facebook/Instagram Ads): só o número do ID, ex.: "123456789012345".
   // Registra a visita (PageView) e o clique pra entrar no grupo (Lead). Vazio = sem pixel.
-  pixelMeta: "813341933418553",
+  pixelMeta: "2384491315654356",
 
   // Opcional: data e hora da aula, para mostrar "começa em 1d 03h 12m" no topo.
   // Formato: "2026-12-02T20:00:00-03:00" (ano-mês-diaThora:min:seg-03:00).

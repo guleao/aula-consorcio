@@ -109,15 +109,19 @@ svg {
 .hero h1 {
   font-family: var(--titulo);
   font-weight: 600;
-  font-size: clamp(36px, 6.4vw, 60px);
+  /* promessa longa (~135 letras): menor que antes para o botão continuar na 1ª tela do celular */
+  font-size: clamp(30px, 5.4vw, 50px);
   line-height: 1.08;
   word-spacing: .06em;
+  text-wrap: balance;
 }
-.hero-sem {
-  margin: 20px 0 32px;
-  color: var(--ouro);
-  font-weight: 700;
-  font-size: clamp(20px, 2.6vw, 24px);
+.hero-sub {
+  margin: 22px auto 32px;
+  max-width: 660px;
+  color: var(--texto-2);
+  font-size: clamp(17px, 2.3vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 .hero-texto { margin-top: 36px; color: var(--texto-2); font-size: 19px; }
 
